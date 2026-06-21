@@ -13,8 +13,13 @@ that scope.
 
 ## Current status
 
-The project is in the scoping and research phase. The new project structure is
-in place for:
+The project has completed the pre-implementation groundwork for the first Phase 1
+slice and now includes the first deterministic backend evaluator:
+
+- AY 2026-27 ITR-1 eligibility evaluator
+- Fixture-backed unit tests for the evaluator
+
+The project structure is in place for:
 
 - `agent/`
 - `backend/`
@@ -26,6 +31,12 @@ in place for:
 The existing tax calculation utilities remain in their original folders for now
 and can be folded into the backend later once research clarifies the deterministic
 rule-engine design.
+
+Run the current test suite with:
+
+```powershell
+python -m unittest discover -s tests -v
+```
 
 ---
 

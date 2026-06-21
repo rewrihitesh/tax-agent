@@ -1,2 +1,7 @@
 data/
 itr/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
