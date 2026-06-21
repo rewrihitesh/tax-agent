@@ -280,6 +280,7 @@ def evaluate_itr1_eligibility(facts: EligibilityFacts) -> EligibilityEvaluation:
         )
 
     if facts.assessment_year != SUPPORTED_ASSESSMENT_YEAR:
+        # Highest-precedence outcome: stop before ITR-1 eligibility checks.
         validations.append(
             ValidationResult(
                 validation_id="VAL-AY-UNSUPPORTED-001",
