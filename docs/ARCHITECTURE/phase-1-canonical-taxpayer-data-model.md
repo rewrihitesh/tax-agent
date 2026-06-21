@@ -51,7 +51,7 @@ TaxpayerCase
 | assessment_year | Supported AY | Must be `AY 2026-27` for Phase 1. |
 | financial_year | Corresponding FY | `FY 2025-26`. |
 | rule_version | Deterministic rule version | Should align with AY versioning. |
-| case_status | Workflow status | draft, needs_more_information, blocked, review_ready, approved. |
+| case_status | Derived workflow status | draft, needs_more_information, blocked, review_ready, approved. This is not the evaluator outcome. |
 
 ## Filing Context
 
@@ -61,7 +61,7 @@ TaxpayerCase
 | filing_type | Return filing section/type | Example: original, revised, belated, notice response. Detailed research later. |
 | tax_regime_preference | User preference if known | old, new, undecided. |
 | default_tax_regime | AY default regime | Research with regime comparison. |
-| supported_scope_status | Whether case is in Phase 1 scope | in_scope, unsupported_assessment_year, block_itr1, route_out_of_phase1, needs_more_information. |
+| supported_scope_status | Derived Phase 1 scope status | Derived from `itr1_status` and other workflow checks; not emitted by the evaluator. |
 
 ## Taxpayer
 

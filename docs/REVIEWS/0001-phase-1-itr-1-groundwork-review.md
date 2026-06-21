@@ -147,7 +147,7 @@ The direction, scope discipline, and conflict-resolution are sound and safe. The
 ### L4 - Real taxpayer PDF sits in the working tree (protected, but undocumented)
 
 - Severity: LOW (privacy - currently mitigated)
-- Files: `.gitignore` (line 2) ignores `itr/`; `itr/fy26-27/himanshu-rewri/tax-computation-quicko.pdf` exists on disk.
+- Files: `.gitignore` (line 2) ignores `itr/`; `itr/fy26-27/<redacted>/<redacted-tax-computation>.pdf` existed on disk.
 - What is verified: `git ls-files` shows it is not tracked, `git log --all -- itr/` shows it was never committed, and no tracked file references the name. Privacy posture is currently sound.
 - Residual risk: A real person's tax computation lives in the working tree relying solely on a single `.gitignore` line; any `git add -f`, a removed ignore rule, or a future tool that copies it would leak PII. There is no documented data-retention/handling policy, and the project's own rule is "Do not use real taxpayer data."
 - Exact fix: Move real artifacts outside the repo root, and add a short data-handling note stating real taxpayer files must never live under the repo, even when gitignored.

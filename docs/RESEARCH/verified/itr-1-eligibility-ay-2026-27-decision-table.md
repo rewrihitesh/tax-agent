@@ -58,7 +58,7 @@ Review warnings are validation results, not evaluator outcomes.
 | BLOCK-007 | Winnings from lottery. | block_itr1 | ITR-1 FAQ | Yes/source data | Excluded other-source income. |
 | BLOCK-008 | Activity of owning and maintaining racehorses. | block_itr1 | ITR-1 FAQ | Yes | Excluded other-source income. |
 | BLOCK-009 | Income taxable at special rates under section 115BBDA or 115BBE. | block_itr1 | ITR-1 FAQ | Yes/source data | Treat as hard blocker for ITR-1. |
-| BLOCK-010 | Income or relief from retirement benefit account. | block_itr1 | ITR-1 FAQ | Yes | AY 2026-27 FAQ says foreign retirement benefit reporting removed. |
+| BLOCK-010 | Income or relief from retirement benefit account. | block_itr1 | ITR-1 FAQ | Yes | This blocker is distinct from the AY 2026-27 removal of a foreign-retirement-benefit reporting field. |
 | BLOCK-011 | Income apportioned under section 5A. | block_itr1 | ITR-1 FAQ | Yes | Important for Portuguese Civil Code cases. |
 | BLOCK-012 | Agricultural income more than Rs. 5,000. | block_itr1 | ITR-1 heading; FAQ; validation rule 29 | Yes/source data | Hard blocker. |
 | BLOCK-013 | Director in a company. | block_itr1 | ITR-1 heading; FAQ | Yes | Ask directly. External lookup is not Phase 1 requirement. |

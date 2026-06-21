@@ -165,7 +165,7 @@ Status: Mitigated
 Changes:
 
 - Confirmed the `itr/` directory no longer exists under the repo root.
-- Confirmed tracked files do not mention the reviewed real taxpayer/Quicko strings.
+- Confirmed tracked project files do not contain real taxpayer artifacts, and the original reviewed path has been redacted in the review record.
 - Added `docs/DATA_HANDLING.md`.
 - Linked data-handling policy from the root `README.md`.
 
@@ -180,3 +180,12 @@ Re-review should focus on:
 - Data-handling policy clarity.
 
 If these fixes are accepted, the first deterministic AY 2026-27 ITR-1 eligibility evaluator can proceed after user approval.
+
+## Post Re-Review Residuals
+
+The follow-up re-review approved the first implementation slice and identified low-severity residuals. These were addressed before pushing:
+
+- Redacted the real taxpayer path in the original review record.
+- Clarified that `case_status` and `supported_scope_status` are derived workflow/scope fields, not evaluator outcomes.
+- Mirrored the retirement-benefit-account clarification in the decision table.
+- Re-ran privacy checks: no tracked reviewed private identifier strings, no `itr/` directory, no `data/` directory, and no tracked PDF/JSON/ZIP/CSV/XLSX artifacts.
