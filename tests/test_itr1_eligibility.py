@@ -8,34 +8,14 @@ from backend.tax_agent import (
     ValidationCategory,
     evaluate_itr1_eligibility,
 )
+from tests.fixtures.ay_2026_27.itr1_eligibility_cases import (
+    BASE_ELIGIBLE_FACTS,
+    ITR1_ELIGIBILITY_CASES,
+)
 
 
 def eligible_facts(**overrides: object) -> EligibilityFacts:
-    values: dict[str, object] = {
-        "assessment_year": "AY 2026-27",
-        "residential_status": "resident",
-        "total_income_excluding_112a_ltcg": 1_200_000,
-        "house_property_count": 0,
-        "section_112a_ltcg": 0,
-        "agricultural_income": 0,
-        "has_business_or_profession_income": False,
-        "has_short_term_capital_gains": False,
-        "has_lottery_winnings": False,
-        "has_racehorse_income": False,
-        "has_special_rate_115bbda_or_115bbe_income": False,
-        "has_retirement_benefit_account_income_or_relief": False,
-        "has_section_5a_apportionment": False,
-        "is_company_director": False,
-        "held_unlisted_equity_shares": False,
-        "has_foreign_assets_or_financial_interest": False,
-        "has_foreign_signing_authority": False,
-        "has_foreign_source_income": False,
-        "has_tds_194n": False,
-        "has_deferred_esop_tax": False,
-        "has_brought_forward_or_carry_forward_loss": False,
-        "has_vda_income_or_transfer": False,
-        "source_refs": {},
-    }
+    values = dict(BASE_ELIGIBLE_FACTS)
     values.update(overrides)
     return EligibilityFacts(**values)  # type: ignore[arg-type]
 
@@ -43,6 +23,26 @@ def eligible_facts(**overrides: object) -> EligibilityFacts:
 class Itr1EligibilityTests(unittest.TestCase):
     def assert_outcome(self, facts: EligibilityFacts, outcome: EligibilityOutcome) -> None:
         self.assertEqual(evaluate_itr1_eligibility(facts).outcome, outcome)
+
+    def test_machine_readable_fixture_cases(self) -> None:
+        for case in ITR1_ELIGIBILITY_CASES:
+            with self.subTest(case_id=case["id"], name=case["name"]):
+                facts = eligible_facts(**case["facts"])
+                result = evaluate_itr1_eligibility(facts)
+
+                self.assertEqual(result.outcome.value, case["expected_outcome"])
+                self.assertCountEqual(
+                    result.blocking_rule_ids,
+                    case.get("expected_blocking_rule_ids", []),
+                )
+                self.assertCountEqual(
+                    result.warning_ids,
+                    case.get("expected_warning_ids", []),
+                )
+                self.assertCountEqual(
+                    result.missing_field_paths,
+                    case.get("expected_missing_field_paths", []),
+                )
 
     def test_simple_eligible_salaried_taxpayer(self) -> None:
         """FX-ITR1-001."""

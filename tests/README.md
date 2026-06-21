@@ -9,6 +9,7 @@ Current executable tests:
 Current pre-implementation fixture definitions:
 
 - `fixtures/ay_2026_27/itr1-eligibility-fixtures.md`
+- `fixtures/ay_2026_27/itr1_eligibility_cases.py`
 
 Run tests from the repository root with:
 

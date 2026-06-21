@@ -1,0 +1,1 @@
+"""Synthetic AY 2026-27 fixture data."""
