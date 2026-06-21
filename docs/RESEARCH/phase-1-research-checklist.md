@@ -110,7 +110,9 @@ Progress:
 
 ### 3. Required Phase 1 Inputs
 
-Status: Not started
+Status: In progress
+
+Current schema mapping note: `docs/RESEARCH/verified/itr-1-schema-to-eligibility-facts-ay-2026-27.md`
 
 Questions to answer:
 
@@ -127,9 +129,16 @@ Outputs:
 - Source priority rules
 - Missing-information rules
 
+Progress:
+
+- Official AY 2026-27 ITR-1 return schema was downloaded, hash-verified, and mapped to current eligibility facts.
+- Source priority between Prefilled JSON, Form 16, AIS, Form 26AS, user answers, and manual overrides is still not researched.
+
 ### 4. Prefilled JSON Structure
 
-Status: Not started
+Status: Not started for actual portal Prefilled JSON export
+
+Related return-schema mapping note: `docs/RESEARCH/verified/itr-1-schema-to-eligibility-facts-ay-2026-27.md`
 
 Questions to answer:
 
@@ -144,6 +153,12 @@ Outputs:
 - Sanitized sample fixture
 - Parser requirements
 - Validation requirements
+
+Related progress:
+
+- Official AY 2026-27 ITR-1 return schema was inspected for fields relevant to the existing deterministic eligibility evaluator.
+- The exact portal-provided Prefilled JSON export structure has not yet been verified.
+- Parser implementation is blocked until sanitized schema fixtures and prefilled-export structure are clarified.
 
 ### 5. Form 16 Structure
 
