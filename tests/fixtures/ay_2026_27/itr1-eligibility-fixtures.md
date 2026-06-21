@@ -22,6 +22,7 @@ Do not use real taxpayer data.
 - `block_itr1`
 - `route_out_of_phase1`
 - `needs_more_information`
+- `unsupported_assessment_year`
 
 ## Fixture Cases
 
@@ -60,7 +61,7 @@ Expected result: `allow_itr1`
 
 Expected warnings:
 
-- Review house-property details.
+- `WARN-004`
 
 ### FX-ITR1-003 - More Than Two House Properties
 
@@ -214,15 +215,90 @@ Input facts:
 - Residential status: resident other than not ordinarily resident
 - Salary income present
 
-Expected result: `block_itr1`
+Expected result: `unsupported_assessment_year`
 
-Expected blocker:
+Expected rule ID:
 
-- Unsupported Assessment Year.
+- `AY-UNSUPPORTED-001`
 
 Expected explanation:
 
 - Only AY 2026-27 is supported in Phase 1.
+- Detected Assessment Year: AY 2025-26.
+- Supported Assessment Years: AY 2026-27.
+- Processing stopped before ITR-1 eligibility evaluation.
+
+### FX-ITR1-013 - Total Income At Limit
+
+Input facts:
+
+- Assessment Year: AY 2026-27
+- Residential status: resident other than not ordinarily resident
+- Salary income present
+- Total income excluding section 112A LTCG: Rs. 50,00,000
+- No ITR-1 blockers
+
+Expected result: `allow_itr1`
+
+Expected blockers: none
+
+### FX-ITR1-014 - Total Income Above Limit
+
+Input facts:
+
+- Assessment Year: AY 2026-27
+- Residential status: resident other than not ordinarily resident
+- Salary income present
+- Total income excluding section 112A LTCG: Rs. 50,00,001
+
+Expected result: `block_itr1`
+
+Expected blocker IDs:
+
+- `BLOCK-002`
+
+### FX-ITR1-015 - Section 112A LTCG At Limit
+
+Input facts:
+
+- Assessment Year: AY 2026-27
+- Residential status: resident other than not ordinarily resident
+- Salary income present
+- Section 112A LTCG: Rs. 1,25,000
+- No STCG
+- No capital loss to carry forward
+
+Expected result: `allow_itr1`
+
+Expected blockers: none
+
+### FX-ITR1-016 - Agricultural Income At Limit
+
+Input facts:
+
+- Assessment Year: AY 2026-27
+- Residential status: resident other than not ordinarily resident
+- Salary income present
+- Agricultural income: Rs. 5,000
+
+Expected result: `allow_itr1`
+
+Expected blockers: none
+
+### FX-ITR1-017 - Agricultural Income Above Limit
+
+Input facts:
+
+- Assessment Year: AY 2026-27
+- Residential status: resident other than not ordinarily resident
+- Salary income present
+- Agricultural income: Rs. 5,001
+
+Expected result: `block_itr1`
+
+Expected blocker IDs:
+
+- `BLOCK-012`
 
 ## Minimum Implementation Fixture Set
 
@@ -231,5 +307,11 @@ The first code implementation should start with at least these fixtures:
 - FX-ITR1-001
 - FX-ITR1-003
 - FX-ITR1-005
+- FX-ITR1-009
 - FX-ITR1-011
 - FX-ITR1-012
+- FX-ITR1-013
+- FX-ITR1-014
+- FX-ITR1-015
+- FX-ITR1-016
+- FX-ITR1-017

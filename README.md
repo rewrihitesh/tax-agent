@@ -45,4 +45,10 @@ understand the code and you have nobody else to blame.**
 
 - Please open PRs whenever you can so that the code improves for everyone.
 
+## Data handling
+
+Do not store real taxpayer data in this repository, even under gitignored paths.
+
+Use only synthetic or sanitized fixtures in the repo. See [docs/DATA_HANDLING.md](docs/DATA_HANDLING.md).
+
 ---

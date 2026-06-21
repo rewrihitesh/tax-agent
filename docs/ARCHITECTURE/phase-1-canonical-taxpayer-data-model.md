@@ -51,7 +51,7 @@ TaxpayerCase
 | assessment_year | Supported AY | Must be `AY 2026-27` for Phase 1. |
 | financial_year | Corresponding FY | `FY 2025-26`. |
 | rule_version | Deterministic rule version | Should align with AY versioning. |
-| case_status | Workflow status | Draft, needs_info, blocked, review_ready, approved. |
+| case_status | Workflow status | draft, needs_more_information, blocked, review_ready, approved. |
 
 ## Filing Context
 
@@ -61,7 +61,7 @@ TaxpayerCase
 | filing_type | Return filing section/type | Example: original, revised, belated, notice response. Detailed research later. |
 | tax_regime_preference | User preference if known | old, new, undecided. |
 | default_tax_regime | AY default regime | Research with regime comparison. |
-| supported_scope_status | Whether case is in Phase 1 scope | in_scope, blocked, route_out_of_phase1. |
+| supported_scope_status | Whether case is in Phase 1 scope | in_scope, unsupported_assessment_year, block_itr1, route_out_of_phase1, needs_more_information. |
 
 ## Taxpayer
 
@@ -98,6 +98,7 @@ TaxpayerCase
 | excluded_income_flags | Income categories that block ITR-1 | Business/profession, STCG, lottery, racehorses, special-rate income, VDA, foreign-source income. |
 | gross_total_income | Computed gross total income | Must follow official schema/validation semantics. |
 | total_income | Computed total income | Must preserve calculation path. |
+| total_income_excluding_112a_ltcg | Official threshold input for first eligibility slice | This is the official total-income value excluding C3(a)(iii), not raw gross income. |
 
 ## House Property Record
 
@@ -135,7 +136,7 @@ TaxpayerCase
 
 | Field | Purpose | Notes |
 | --- | --- | --- |
-| itr1_status | ITR-1 eligibility result | eligible, blocked, needs_info. |
+| itr1_status | ITR-1 eligibility result | One canonical evaluator outcome: allow_itr1, block_itr1, route_out_of_phase1, needs_more_information, unsupported_assessment_year. |
 | blockers | List of blocking checks | From verified decision table. |
 | missing_answers | Required questions not answered | Drives user interview. |
 | route_out_reason | Why Phase 1 cannot continue | Example: ITR-2 required. |
@@ -147,9 +148,11 @@ TaxpayerCase
 | --- | --- | --- |
 | errors | Blocking validation failures | Stop package generation. |
 | warnings | Non-blocking concerns | Human review required. |
+| missing_information | Required values or answers that are absent | Stop package generation until resolved. |
 | assumptions | System assumptions requiring visibility | User-visible. |
 | recommendations | Optional suggestions | Must not be mixed with errors. |
-| info | Informational findings | For review report. |
+| information | Informational findings | For review report. |
+| unsupported | Values indicating unsupported AY, form, or Phase 1 scenario | Stop or route out according to canonical outcome. |
 
 ## Regime Comparison
 

@@ -65,12 +65,26 @@ Build a deterministic AY 2026-27 ITR-1 eligibility evaluator with fixture-backed
 
 The evaluator should accept normalized, source-aware input data. It should not parse raw PDFs or JSON in the first slice.
 
+The first slice should implement only the eligibility-relevant subset of the canonical taxpayer model.
+
+## Canonical Evaluator Outcomes
+
+The first deterministic evaluator must return exactly one of these outcomes:
+
+- `allow_itr1`: AY is supported and no ITR-1 eligibility blockers or missing required eligibility facts remain.
+- `block_itr1`: AY is supported, but ITR-1 cannot be used for the taxpayer.
+- `route_out_of_phase1`: AY is supported, but the taxpayer scenario is outside Phase 1 support and needs another form or later phase.
+- `needs_more_information`: AY is supported, but required eligibility facts are missing.
+- `unsupported_assessment_year`: the detected Assessment Year is not supported and eligibility evaluation must not run.
+
+Warnings and review notes are not evaluator outcomes. They are validation results in a separate channel.
+
 ## First Slice Acceptance Criteria
 
 The first implementation slice is complete when it can:
 
 - Reject unsupported Assessment Years.
-- Return `allow_itr1`, `block_itr1`, `route_out_of_phase1`, or `needs_more_information`.
+- Return one canonical evaluator outcome.
 - Report every blocking reason with a stable rule ID.
 - Report missing eligibility questions.
 - Preserve source references on input values.

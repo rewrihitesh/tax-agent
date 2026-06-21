@@ -85,6 +85,7 @@ Verification outcome:
 - Notification No. 45/2026 / G.S.R. 226(E) was verified beyond source existence: the PDF was downloaded from the official e-filing portal and extracted locally.
 - Verified AY 2026-27 ITR-1 sources use Income-tax Act 1961, Income-tax Rules 1962, Rule 12 amendments, and section 112A.
 - The raw Rule 164 / section 198 framing must not be used for the first implementation slice.
+- Do not apply Income-tax Act, 2025 / `Tax Year 2026-27` section numbering or renamed forms to this AY 2026-27 ITR-1 slice.
 
 ### 3. Capital Gains Section Reference
 
@@ -194,6 +195,15 @@ Verification requirement:
 
 - Separate legal eligibility rules from product workflow suggestions.
 - Do not require external lookups unless separately justified by product scope and privacy/security review.
+
+### 11. Raw Claims Deferred Pending Official ITR-1 Instructions
+
+The ChatGPT raw report included additional claims around tax deducted in another person's hands and clubbing/relief sections using the rejected Rule 164 framing.
+
+Resolution for implementation:
+
+- Do not implement those raw claims in the first slice.
+- Revisit them only if later official ITR-1 instructions or validation sources explicitly require them.
 
 ## Verification Outcome
 

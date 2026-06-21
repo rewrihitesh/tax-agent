@@ -12,4 +12,8 @@ Architecture decisions should derive from `docs/PROJECT_SCOPE.md`, `docs/DECISIO
 - `phase-1-implementation-readiness.md`
 - `ai-agent-boundaries.md`
 
+Supporting policy:
+
+- `../DATA_HANDLING.md`
+
 These documents are pre-implementation drafts. They define the concepts implementation should preserve, but they are not final code schemas.

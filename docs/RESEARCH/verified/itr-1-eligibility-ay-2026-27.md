@@ -35,6 +35,10 @@ Verified facts:
 - Amends Income-tax Rules, 1962
 - Substitutes AY 2026-27 forms including ITR-1 Sahaj
 
+Evidence file:
+
+- `docs/RESEARCH/sources/itr-1-ay-2026-27-official-evidence.md`
+
 Relevant official wording:
 
 ```text
@@ -221,7 +225,7 @@ Assessment Year
 | ITR1-AY26-019 | Winnings from lottery shall not form part of ITR-1. | Official ITR-1 FAQ | Official | Blocking eligibility rule | Listed under excluded other-source income. |
 | ITR1-AY26-020 | Activity of owning and maintaining racehorses shall not form part of ITR-1. | Official ITR-1 FAQ | Official | Blocking eligibility rule | Listed under excluded other-source income. |
 | ITR1-AY26-021 | Income taxable at special rates under section 115BBDA or section 115BBE shall not form part of ITR-1. | Official ITR-1 FAQ | Official | Blocking eligibility rule | Explicit sections named by FAQ. |
-| ITR1-AY26-022 | Income/relief from retirement benefit account shall not form part of ITR-1. | Official ITR-1 FAQ | Official | Blocking eligibility rule | FAQ also notes foreign retirement benefit reporting removed as AY 2026-27 change. |
+| ITR1-AY26-022 | Income/relief from retirement benefit account shall not form part of ITR-1. | Official ITR-1 FAQ | Official | Blocking eligibility rule | Distinct from the AY 2026-27 removal of a foreign-retirement-benefit reporting field. |
 | ITR1-AY26-023 | Income apportioned under section 5A shall not form part of ITR-1. | Official ITR-1 FAQ | Official | Blocking eligibility rule | Explicit in FAQ. |
 | ITR1-AY26-024 | Foreign signing authority blocks ITR-1. | Official ITR-1 FAQ | Official | Blocking eligibility rule | Explicit in FAQ. |
 | ITR1-AY26-025 | Income from any source outside India blocks ITR-1. | Official ITR-1 FAQ | Official | Blocking eligibility rule | Explicit in FAQ. |
@@ -272,12 +276,29 @@ Implementation must use section 112A for AY 2026-27 unless a later official corr
 
 ## Resolved Verification Questions
 
+- AY 2026-27 ITR-1 sources checked here are framed under the Income-tax Act, 1961 and Income-tax Rules, 1962 amendments. Do not apply Income-tax Act, 2025 / `Tax Year 2026-27` section numbering or renamed forms to this implementation slice.
 - The raw-report claim about section 198 is not supported by the verified AY 2026-27 ITR-1 sources checked here. Use section 112A for AY 2026-27 ITR-1.
 - The raw-report claim about Income-tax Rules, 2026 / G.S.R. 198(E) / Rule 164 is not supported by the verified AY 2026-27 ITR-1 sources checked here. Use Notification No. 45/2026 / G.S.R. 226(E), Income-tax Act, 1961, Income-tax Rules, 1962, and Rule 12 amendments for this verified note.
 - Foreign signing authority and foreign-source income are explicitly listed in the official ITR-1 FAQ as conditions where ITR-1 cannot be used.
 - Lottery winnings, racehorse activity, section 115BBDA income, section 115BBE income, retirement benefit account income/relief, and section 5A apportionment are explicitly listed in the official ITR-1 FAQ as income types that shall not form part of ITR-1.
 - Business/professional income is explicitly listed in the official ITR-1 FAQ as income that shall not form part of ITR-1.
 - VDA/crypto is not explicitly named in the ITR-1 FAQ checked here, but official schemas show ITR-2 has Schedule VDA and 115BBH fields while ITR-1 does not. Treat VDA income or transfer as outside Phase 1 ITR-1 support and route out.
+
+## Explicit Input Contract For Rs. 50 Lakh Threshold
+
+The first implementation slice should consume a normalized field named:
+
+```text
+total_income_excluding_112a_ltcg
+```
+
+Definition:
+
+```text
+Official total income value excluding C3(a)(iii), the section 112A LTCG component.
+```
+
+This field is not raw gross income. The first eligibility evaluator should not compute it from raw documents until the broader income/deduction model is implemented.
 
 ## Deferred Non-Eligibility Topics
 

@@ -13,6 +13,10 @@ Related working note:
 
 - `docs/RESEARCH/itr-1-eligibility-ay-2026-27-reconciliation.md`
 
+Evidence snippets and artifact hashes:
+
+- `docs/RESEARCH/sources/itr-1-ay-2026-27-official-evidence.md`
+
 ## Purpose
 
 This inventory tracks official sources used to verify ITR-1 Sahaj eligibility and disqualification rules for AY 2026-27 / FY 2025-26.

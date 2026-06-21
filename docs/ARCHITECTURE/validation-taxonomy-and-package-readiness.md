@@ -24,6 +24,8 @@ It is intentionally pre-code. It describes how deterministic validation should c
 
 ## Validation Categories
 
+This seven-category set is canonical for the first implementation slice.
+
 | Category | Meaning | Blocks package generation? | Human-visible? | Example |
 | --- | --- | --- | --- | --- |
 | error | Deterministic blocker or invalid filing condition. | Yes | Yes | Taxpayer has STCG, so ITR-1 cannot be used. |
@@ -74,9 +76,8 @@ Required fields:
 
 ## Initial Eligibility Errors
 
-These are blocking for Phase 1 ITR-1 package generation:
+These are blocking for Phase 1 ITR-1 package generation after the Assessment Year is confirmed as supported:
 
-- Unsupported Assessment Year.
 - Taxpayer is RNOR or non-resident.
 - Total income exceeds Rs. 50 lakh under the verified ITR-1 rule definition.
 - Business or professional income exists.
@@ -143,7 +144,7 @@ A Phase 1 package can become `review_ready` only if:
 
 ## Package Blocked Gate
 
-A Phase 1 package must become `blocked` or `route_out_of_phase1` if:
+A Phase 1 package must become `unsupported_assessment_year`, `block_itr1`, or `route_out_of_phase1` if:
 
 - Unsupported Assessment Year is detected.
 - ITR-1 eligibility fails.

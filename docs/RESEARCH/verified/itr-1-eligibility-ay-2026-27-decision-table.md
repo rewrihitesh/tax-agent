@@ -16,11 +16,21 @@ This is not implementation code.
 
 ## Decision Outcomes
 
+The canonical evaluator outcomes are defined in `docs/ARCHITECTURE/phase-1-implementation-readiness.md`.
+
 - `allow_itr1`: The condition is compatible with Phase 1 ITR-1 support.
 - `block_itr1`: ITR-1 must not be generated for this taxpayer.
 - `route_out_of_phase1`: The taxpayer may need another ITR form or a later project phase.
-- `ask_user`: The system must ask a targeted question if documents do not prove the answer.
-- `review_warning`: The condition does not itself block ITR-1, but should be shown in the human review report.
+- `needs_more_information`: The system must ask a targeted question because documents do not prove a required eligibility fact.
+- `unsupported_assessment_year`: The detected Assessment Year is not supported, so ITR-1 eligibility evaluation must not run.
+
+Review warnings are validation results, not evaluator outcomes.
+
+## Pre-Eligibility Checks
+
+| Check ID | Condition | Decision | Evidence source | User question needed? | Notes |
+| --- | --- | --- | --- | --- | --- |
+| AY-UNSUPPORTED-001 | Assessment Year is not AY 2026-27. | unsupported_assessment_year | ADR-0002; Notification No. 45/2026 | No | Stop before ITR-1 eligibility. Report detected AY, supported AYs, reason, and next action. |
 
 ## Eligibility Checks
 
@@ -68,6 +78,7 @@ This is not implementation code.
 | WARN-001 | ITR-1 eligibility depends on values extracted from uploaded documents with low confidence. | review_warning | Project guardrail | Human review must see weak sources. |
 | WARN-002 | Form 16, AIS, Form 26AS, or prefilled JSON disagree on income or TDS. | review_warning | Project guardrail | Conflict rules will be researched later. |
 | WARN-003 | User manually overrides a source-derived eligibility value. | review_warning | Project guardrail | Preserve original value and reason. |
+| WARN-004 | Taxpayer has two house properties. | review_warning | ITR-1 FAQ; project guardrail | Two properties are allowed for AY 2026-27, but details are more complex and should be reviewed. |
 
 ## Initial Golden Fixture Ideas
 
@@ -83,6 +94,13 @@ This is not implementation code.
 | FX-ITR1-008 | Resident salaried individual with TDS under section 194N. | block_itr1 |
 | FX-ITR1-009 | Resident salaried individual with VDA transfer. | route_out_of_phase1 |
 | FX-ITR1-010 | RNOR or non-resident salaried individual. | block_itr1 |
+| FX-ITR1-011 | Missing residential status. | needs_more_information |
+| FX-ITR1-012 | Unsupported Assessment Year. | unsupported_assessment_year |
+| FX-ITR1-013 | Total income excluding section 112A LTCG is exactly Rs. 50,00,000. | allow_itr1 |
+| FX-ITR1-014 | Total income excluding section 112A LTCG is Rs. 50,00,001. | block_itr1 |
+| FX-ITR1-015 | Section 112A LTCG is exactly Rs. 1,25,000. | allow_itr1 |
+| FX-ITR1-016 | Agricultural income is exactly Rs. 5,000. | allow_itr1 |
+| FX-ITR1-017 | Agricultural income is Rs. 5,001. | block_itr1 |
 
 ## Implementation Gate
 

@@ -55,7 +55,7 @@ Produce a detailed Markdown report with the following sections:
    - Official source URL/document
    - Assessment Year applicability
    - Implementation implication
-   - Validation category: error, warning, assumption, recommendation, information, or user question
+   - Validation category: error, warning, missing_information, assumption, recommendation, information, unsupported, or user question
 
 4. ITR-1 Disqualification Rules
    Cover at least:

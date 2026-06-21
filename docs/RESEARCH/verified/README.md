@@ -12,6 +12,6 @@ Each verified note should include:
 - Exact rule or field meaning
 - Implementation implication
 - Open questions or ambiguity
-- Validation category: error, warning, assumption, recommendation, or information
+- Validation category: error, warning, missing_information, assumption, recommendation, information, or unsupported
 
 Do not copy raw AI claims here unless they have been checked against official sources.

@@ -189,9 +189,11 @@ Manual overrides should be visible in the review report.
 | --- | --- | --- |
 | error | Deterministic blocker. | Stop. |
 | warning | Review concern. | Continue only with visibility. |
+| missing_information | Required value or answer is absent. | Stop until resolved. |
 | assumption | Explicit assumption. | Continue only if allowed by rule. |
 | recommendation | Optional suggestion. | Never block by itself. |
 | information | Context. | Never block by itself. |
+| unsupported | Outside supported AY, form, or Phase 1 scope. | Stop or route out. |
 
 ## Review Report Sections
 

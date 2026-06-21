@@ -19,4 +19,4 @@ Before implementation, convert relevant claims into verified research notes that
 - Exact rule or field meaning
 - Implementation implication
 - Open questions or ambiguity
-- Validation category: error, warning, assumption, recommendation, or information
+- Validation category: error, warning, missing_information, assumption, recommendation, information, or unsupported
