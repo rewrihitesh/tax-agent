@@ -300,6 +300,39 @@ Expected blocker IDs:
 
 - `BLOCK-012`
 
+### FX-ITR1-018 - VDA Transfer With Hard Blocker
+
+Input facts:
+
+- Assessment Year: AY 2026-27
+- Residential status: resident other than not ordinarily resident
+- Salary income present
+- VDA transfer or income: yes
+- STCG present: yes
+
+Expected result: `route_out_of_phase1`
+
+Expected validation IDs:
+
+- `BLOCK-021`
+- `BLOCK-004`
+
+### FX-ITR1-019 - Hard Blocker With Missing Fact
+
+Input facts:
+
+- Assessment Year: AY 2026-27
+- Residential status: unknown
+- Salary income present
+- STCG present: yes
+
+Expected result: `block_itr1`
+
+Expected validation IDs:
+
+- `BLOCK-004`
+- `MISSING-RESIDENTIAL-STATUS`
+
 ## Minimum Implementation Fixture Set
 
 The first code implementation should start with at least these fixtures:
@@ -315,3 +348,5 @@ The first code implementation should start with at least these fixtures:
 - FX-ITR1-015
 - FX-ITR1-016
 - FX-ITR1-017
+- FX-ITR1-018
+- FX-ITR1-019

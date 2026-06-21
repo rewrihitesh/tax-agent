@@ -80,6 +80,7 @@ class EligibilityEvaluation:
             result.rule_id
             for result in self.validations
             if result.severity is Severity.BLOCKING
+            and result.category is not ValidationCategory.MISSING_INFORMATION
         )
 
     @property
@@ -138,7 +139,6 @@ class _BooleanRule:
     rule_id: str
     message: str
     remediation: str
-    category: ValidationCategory = ValidationCategory.ERROR
 
 
 _REQUIRED_FIELDS: Mapping[str, str] = {
@@ -309,17 +309,17 @@ def evaluate_itr1_eligibility(facts: EligibilityFacts) -> EligibilityEvaluation:
     validations.extend(_warning_results(facts))
 
     if any(
-        result.category is ValidationCategory.ERROR
-        and result.severity is Severity.BLOCKING
-        for result in validations
-    ):
-        outcome = EligibilityOutcome.BLOCK_ITR1
-    elif any(
         result.category is ValidationCategory.UNSUPPORTED
         and result.rule_id != "AY-UNSUPPORTED-001"
         for result in validations
     ):
         outcome = EligibilityOutcome.ROUTE_OUT_OF_PHASE1
+    elif any(
+        result.category is ValidationCategory.ERROR
+        and result.severity is Severity.BLOCKING
+        for result in validations
+    ):
+        outcome = EligibilityOutcome.BLOCK_ITR1
     elif any(
         result.category is ValidationCategory.MISSING_INFORMATION
         for result in validations

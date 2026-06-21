@@ -79,6 +79,34 @@ The first deterministic evaluator must return exactly one of these outcomes:
 
 Warnings and review notes are not evaluator outcomes. They are validation results in a separate channel.
 
+## Outcome Precedence
+
+If multiple conditions are true, the evaluator must choose the highest-precedence outcome:
+
+1. `unsupported_assessment_year`
+2. `route_out_of_phase1`
+3. `block_itr1`
+4. `needs_more_information`
+5. `allow_itr1`
+
+Rationale:
+
+- Unsupported Assessment Year stops before ITR-1 eligibility is evaluated.
+- Out-of-Phase-1 cases, such as VDA income or transfer, should route out even if ordinary ITR-1 blockers are also present.
+- Known ITR-1 blockers should stop the flow even if additional information is missing.
+- Missing information is used only when no higher-precedence stop is already known.
+
+## Missing-Information IDs
+
+Missing facts use stable validation IDs and rule IDs in this shape:
+
+```text
+VAL-MISSING-<FIELD>
+MISSING-<FIELD>
+```
+
+Missing-information IDs are not ITR-1 blocker IDs. Consumers should use `missing_field_paths` or missing-information validation results for user questions.
+
 ## First Slice Acceptance Criteria
 
 The first implementation slice is complete when it can:

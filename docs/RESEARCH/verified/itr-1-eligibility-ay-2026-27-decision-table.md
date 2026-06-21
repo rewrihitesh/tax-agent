@@ -26,6 +26,23 @@ The canonical evaluator outcomes are defined in `docs/ARCHITECTURE/phase-1-imple
 
 Review warnings are validation results, not evaluator outcomes.
 
+## Outcome Precedence
+
+When multiple conditions are present, use this precedence:
+
+1. `unsupported_assessment_year`
+2. `route_out_of_phase1`
+3. `block_itr1`
+4. `needs_more_information`
+5. `allow_itr1`
+
+Examples:
+
+- VDA income or transfer plus STCG should return `route_out_of_phase1`, while still reporting both `BLOCK-021` and `BLOCK-004` validation results.
+- STCG plus missing residential status should return `block_itr1`, while still reporting the missing residential-status validation.
+
+Missing-information validation IDs use `MISSING-<FIELD>` and are separate from ITR-1 blocker IDs.
+
 ## Pre-Eligibility Checks
 
 | Check ID | Condition | Decision | Evidence source | User question needed? | Notes |
@@ -101,6 +118,8 @@ Review warnings are validation results, not evaluator outcomes.
 | FX-ITR1-015 | Section 112A LTCG is exactly Rs. 1,25,000. | allow_itr1 |
 | FX-ITR1-016 | Agricultural income is exactly Rs. 5,000. | allow_itr1 |
 | FX-ITR1-017 | Agricultural income is Rs. 5,001. | block_itr1 |
+| FX-ITR1-018 | VDA transfer plus STCG. | route_out_of_phase1 |
+| FX-ITR1-019 | STCG plus missing residential status. | block_itr1 |
 
 ## Implementation Gate
 
