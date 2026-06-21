@@ -1,0 +1,190 @@
+"""Synthetic AY 2026-27 ITR-1 eligibility fixture cases.
+
+These are machine-readable equivalents of
+``itr1-eligibility-fixtures.md``. They intentionally contain no real taxpayer
+data and no raw source-document payloads.
+"""
+
+BASE_ELIGIBLE_FACTS = {
+    "assessment_year": "AY 2026-27",
+    "residential_status": "resident",
+    "total_income_excluding_112a_ltcg": 1_200_000,
+    "house_property_count": 0,
+    "section_112a_ltcg": 0,
+    "agricultural_income": 0,
+    "has_business_or_profession_income": False,
+    "has_short_term_capital_gains": False,
+    "has_lottery_winnings": False,
+    "has_racehorse_income": False,
+    "has_special_rate_115bbda_or_115bbe_income": False,
+    "has_retirement_benefit_account_income_or_relief": False,
+    "has_section_5a_apportionment": False,
+    "is_company_director": False,
+    "held_unlisted_equity_shares": False,
+    "has_foreign_assets_or_financial_interest": False,
+    "has_foreign_signing_authority": False,
+    "has_foreign_source_income": False,
+    "has_tds_194n": False,
+    "has_deferred_esop_tax": False,
+    "has_brought_forward_or_carry_forward_loss": False,
+    "has_vda_income_or_transfer": False,
+    "source_refs": {},
+}
+
+
+ITR1_ELIGIBILITY_CASES = [
+    {
+        "id": "FX-ITR1-001",
+        "name": "Simple eligible salaried taxpayer",
+        "facts": {},
+        "expected_outcome": "allow_itr1",
+        "expected_blocking_rule_ids": [],
+    },
+    {
+        "id": "FX-ITR1-002",
+        "name": "Eligible with two house properties",
+        "facts": {"house_property_count": 2},
+        "expected_outcome": "allow_itr1",
+        "expected_warning_ids": ["WARN-004"],
+    },
+    {
+        "id": "FX-ITR1-003",
+        "name": "More than two house properties",
+        "facts": {"house_property_count": 3},
+        "expected_outcome": "block_itr1",
+        "expected_blocking_rule_ids": ["BLOCK-006"],
+    },
+    {
+        "id": "FX-ITR1-004",
+        "name": "Section 112A LTCG within limit",
+        "facts": {
+            "total_income_excluding_112a_ltcg": 2_000_000,
+            "section_112a_ltcg": 120_000,
+        },
+        "expected_outcome": "allow_itr1",
+        "expected_blocking_rule_ids": [],
+    },
+    {
+        "id": "FX-ITR1-005",
+        "name": "Section 112A LTCG exceeds limit",
+        "facts": {"section_112a_ltcg": 130_000},
+        "expected_outcome": "block_itr1",
+        "expected_blocking_rule_ids": ["BLOCK-005"],
+    },
+    {
+        "id": "FX-ITR1-006",
+        "name": "Short-term capital gains present",
+        "facts": {"has_short_term_capital_gains": True},
+        "expected_outcome": "block_itr1",
+        "expected_blocking_rule_ids": ["BLOCK-004"],
+    },
+    {
+        "id": "FX-ITR1-007",
+        "name": "Foreign asset or signing authority",
+        "facts": {
+            "has_foreign_assets_or_financial_interest": True,
+            "has_foreign_signing_authority": True,
+        },
+        "expected_outcome": "block_itr1",
+        "expected_blocking_rule_ids": ["BLOCK-015", "BLOCK-016"],
+    },
+    {
+        "id": "FX-ITR1-008",
+        "name": "TDS under section 194N",
+        "facts": {"has_tds_194n": True},
+        "expected_outcome": "block_itr1",
+        "expected_blocking_rule_ids": ["BLOCK-018"],
+    },
+    {
+        "id": "FX-ITR1-009",
+        "name": "VDA transfer",
+        "facts": {"has_vda_income_or_transfer": True},
+        "expected_outcome": "route_out_of_phase1",
+        "expected_blocking_rule_ids": ["BLOCK-021"],
+    },
+    {
+        "id": "FX-ITR1-010A",
+        "name": "RNOR taxpayer",
+        "facts": {"residential_status": "rnor"},
+        "expected_outcome": "block_itr1",
+        "expected_blocking_rule_ids": ["BLOCK-001"],
+    },
+    {
+        "id": "FX-ITR1-010B",
+        "name": "Non-resident taxpayer",
+        "facts": {"residential_status": "non_resident"},
+        "expected_outcome": "block_itr1",
+        "expected_blocking_rule_ids": ["BLOCK-001"],
+    },
+    {
+        "id": "FX-ITR1-011",
+        "name": "Missing residential status",
+        "facts": {"residential_status": None},
+        "expected_outcome": "needs_more_information",
+        "expected_missing_field_paths": ["residential_status"],
+        "expected_blocking_rule_ids": [],
+    },
+    {
+        "id": "FX-ITR1-012",
+        "name": "Unsupported Assessment Year",
+        "facts": {"assessment_year": "AY 2025-26"},
+        "expected_outcome": "unsupported_assessment_year",
+        "expected_blocking_rule_ids": ["AY-UNSUPPORTED-001"],
+    },
+    {
+        "id": "FX-ITR1-013",
+        "name": "Total income at limit",
+        "facts": {"total_income_excluding_112a_ltcg": 5_000_000},
+        "expected_outcome": "allow_itr1",
+        "expected_blocking_rule_ids": [],
+    },
+    {
+        "id": "FX-ITR1-014",
+        "name": "Total income above limit",
+        "facts": {"total_income_excluding_112a_ltcg": 5_000_001},
+        "expected_outcome": "block_itr1",
+        "expected_blocking_rule_ids": ["BLOCK-002"],
+    },
+    {
+        "id": "FX-ITR1-015",
+        "name": "Section 112A LTCG at limit",
+        "facts": {"section_112a_ltcg": 125_000},
+        "expected_outcome": "allow_itr1",
+        "expected_blocking_rule_ids": [],
+    },
+    {
+        "id": "FX-ITR1-016",
+        "name": "Agricultural income at limit",
+        "facts": {"agricultural_income": 5_000},
+        "expected_outcome": "allow_itr1",
+        "expected_blocking_rule_ids": [],
+    },
+    {
+        "id": "FX-ITR1-017",
+        "name": "Agricultural income above limit",
+        "facts": {"agricultural_income": 5_001},
+        "expected_outcome": "block_itr1",
+        "expected_blocking_rule_ids": ["BLOCK-012"],
+    },
+    {
+        "id": "FX-ITR1-018",
+        "name": "VDA transfer with hard blocker",
+        "facts": {
+            "has_vda_income_or_transfer": True,
+            "has_short_term_capital_gains": True,
+        },
+        "expected_outcome": "route_out_of_phase1",
+        "expected_blocking_rule_ids": ["BLOCK-021", "BLOCK-004"],
+    },
+    {
+        "id": "FX-ITR1-019",
+        "name": "Hard blocker with missing fact",
+        "facts": {
+            "residential_status": None,
+            "has_short_term_capital_gains": True,
+        },
+        "expected_outcome": "block_itr1",
+        "expected_blocking_rule_ids": ["BLOCK-004"],
+        "expected_missing_field_paths": ["residential_status"],
+    },
+]
