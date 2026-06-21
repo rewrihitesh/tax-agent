@@ -18,6 +18,7 @@ Raw AI research is useful for discovery, but it is not authoritative. Implementa
 
 - `prompts/` stores prompts used for AI-assisted research.
 - `raw/` stores unverified research dumps and AI-generated reports.
+- `references/` stores non-authoritative external references for comparison and discovery.
 - `sources/` stores official-source inventories and source verification tracking.
 - `verified/` stores source-checked research notes that can inform implementation and decision records.
 

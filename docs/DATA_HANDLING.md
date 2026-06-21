@@ -6,23 +6,34 @@ Status: Active policy
 
 ## Rule
 
-Do not store real taxpayer data inside this repository, even if the path is gitignored.
+Never commit real taxpayer data to this repository. This is absolute: no real taxpayer data may be tracked, staged, or present in git history.
 
-This includes:
+Real taxpayer working files may exist locally only inside the designated gitignored folders described below, and never anywhere else in the working tree.
+
+Real taxpayer data includes:
 
 - ITR PDFs
+- Prefilled JSON exports
 - Form 16 files
 - AIS files
 - Form 26AS files
-- Prefilled JSON files
 - Tax computation PDFs
 - Bank statements
 - Broker statements
-- Any document containing PAN, Aadhaar, address, salary, tax, bank, or investment data
+- Any document or value containing PAN, Aadhaar, date of birth, address, employer name, TAN, salary, tax, bank, or investment data
 
-## Allowed In Repo
+## Designated Local-Only Folders
 
-The repository may contain:
+These folders are gitignored and may hold real taxpayer working files on your machine. They are local-only and must never be committed:
+
+- `data/` - downloaded official sources and working data
+- `itr/` - real taxpayer documents and exports, for example `itr/<fy>/prefill-samples/` for a portal Prefilled JSON export
+
+Keeping a real file here is acceptable only because the folder is gitignored. You may instead keep real files entirely outside the repository root, in a private folder that is not part of git.
+
+## Allowed In Committed Repo
+
+Tracked or committed content may contain only:
 
 - Synthetic fixtures
 - Sanitized examples
@@ -30,23 +41,30 @@ The repository may contain:
 - Public official-source URLs and checksums
 - Documentation that does not identify a real taxpayer
 
-## Not Allowed In Repo
+## Not Allowed In Committed Repo
 
-The repository must not contain:
+Tracked or committed content must never contain:
 
 - Real taxpayer source documents
 - Real taxpayer derived outputs
 - Screenshots of real taxpayer data
-- Unredacted official portal exports for a real person
+- Unredacted or partially redacted exports for a real person
 
-## Local Working Practice
+## Sanitizing Before Sharing
 
-Keep real taxpayer files outside the repository root, for example in a sibling private folder that is not part of git.
+Before any real export is copied into a committed fixture, keep the JSON keys and structure but replace every identifying value, not just name and PAN. At minimum strip or synthesize:
 
-If real files are needed for manual experimentation, copy only sanitized learnings back into the repo.
+- PAN, Aadhaar, name, father name, date of birth
+- Address, PIN code, state code, email, mobile
+- Employer names, TANs, employer addresses
+- Bank name, account number, IFSC
+- Exact salary, perquisite, TDS, deduction, and asset amounts
+- Internal portal IDs and processing timestamps
+
+Partial redaction is not enough. An export with only the name and PAN masked, or with an identifier base64-encoded instead of removed, is still real taxpayer data. Redact every field consistently wherever it repeats.
 
 ## Git Hygiene
 
-The root `.gitignore` includes broad private-data patterns as a safety net, but `.gitignore` is not the privacy boundary.
+The root `.gitignore` ignores `data/` and `itr/` as a safety net, but `.gitignore` is not the privacy boundary.
 
-Before committing, check that no real taxpayer files are tracked or staged.
+Before every commit, confirm no real taxpayer file is tracked or staged, for example with `git status` and `git ls-files`.

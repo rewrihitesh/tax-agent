@@ -140,6 +140,10 @@ Status: Not started for actual portal Prefilled JSON export
 
 Related return-schema mapping note: `docs/RESEARCH/verified/itr-1-schema-to-eligibility-facts-ay-2026-27.md`
 
+Raw research input: `docs/RESEARCH/raw/AY 2026-27 ITR Prefill Research.md`
+
+Raw report review: `docs/RESEARCH/itr-1-prefill-ay-2026-27-raw-report-review.md`
+
 Questions to answer:
 
 - What is the official Prefilled JSON format for the selected AY?
@@ -157,6 +161,7 @@ Outputs:
 Related progress:
 
 - Official AY 2026-27 ITR-1 return schema was inspected for fields relevant to the existing deterministic eligibility evaluator.
+- Deep Research output for Prefilled JSON was received, cleaned as raw research, and reviewed. It is useful for discovery but contains overclaims and direct conflicts with verified ITR-1 evidence.
 - The exact portal-provided Prefilled JSON export structure has not yet been verified.
 - Parser implementation is blocked until sanitized schema fixtures and prefilled-export structure are clarified.
 

@@ -1,3 +1,6 @@
+# Real taxpayer data and private local working files - NEVER commit.
+# See docs/DATA_HANDLING.md. Covers prefill JSON exports, Form 16/AIS/26AS,
+# tax-computation files, and downloaded official sources kept locally.
 data/
 itr/
 
